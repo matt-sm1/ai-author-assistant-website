@@ -16,12 +16,12 @@ export default function BlogHero({ content = blogHeroContent } = {}) {
         priority
         quality={100}
         sizes="100vw"
-        className="pointer-events-none absolute inset-0 object-cover object-top [mask-image:linear-gradient(to_bottom,black_0%,black_55%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 object-cover object-top [mask-image:linear-gradient(to_bottom,black_0%,black_78%,transparent_100%)]"
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-40 bg-gradient-to-b from-transparent to-[var(--theme-background)]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-28 bg-gradient-to-b from-transparent from-55% to-[var(--theme-background)]"
       />
 
       <Image
@@ -34,7 +34,7 @@ export default function BlogHero({ content = blogHeroContent } = {}) {
         className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-auto w-full"
       />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1344px] flex-col items-center border-x-[0.8px] border-white/40 px-5 pb-28 pt-32 text-center sm:px-8 sm:pb-32 sm:pt-40 lg:px-10 lg:pb-36 lg:pt-44">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1344px] flex-col items-center border-x-[0.8px] border-white/40 px-5 pb-40 pt-32 text-center sm:px-8 sm:pb-44 sm:pt-40 lg:px-10 lg:pb-48 lg:pt-44">
         <div className="relative mx-auto w-full max-w-[900px]">
           <span
             data-reveal-step="badge"

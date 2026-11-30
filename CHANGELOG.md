@@ -7,7 +7,7 @@ Newest entries first. Agents must read this before implementing, and append afte
 
 ### Blogs listing hero + article featured image
 - `/blogs` index: `BlogHero` with shared marketing `hero-bg` (replaces `BlogSectionInfo`); header transparent overlay on listing only (`/blogs/[slug]` unchanged).
-- `BlogHero` bottom: fade mask on bg image + gradient + home `hero_bottom` wave (no hard cutoff into article grid).
+- `BlogHero` bottom: fade mask on bg image + gradient + home `hero_bottom` wave (no hard cutoff into article grid); fade starts lower with extra hero padding so the band extends further down.
 - Inline post featured image: wrapper has no background; `rounded-xl` on media only.
 
 ### Blog list bullets + featured image (visual fix)
