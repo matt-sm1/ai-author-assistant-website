@@ -23,6 +23,9 @@ const CONTENT_STYLE = `
     border: ${TABLE_CELL_BORDER};
     padding: 0.4rem 0.6rem;
   }
+  ul { list-style: disc outside; margin: 0 0 1em; padding-inline-start: 1.625rem; }
+  ol { list-style: decimal outside; margin: 0 0 1em; padding-inline-start: 1.625rem; }
+  li { display: list-item; }
 `;
 
 function applyDefaultTableCellBorder(editor, cell) {

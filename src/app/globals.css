@@ -426,20 +426,27 @@ body {
 .prose-media ul,
 .prose-media ol {
   margin: 0 0 1em;
-  padding-left: 1.625rem;
+  padding-inline-start: 1.625rem;
+  list-style-position: outside;
 }
 
 .prose-media ul {
-  list-style-type: disc;
+  list-style: disc outside !important;
 }
 
 .prose-media ol {
-  list-style-type: decimal;
+  list-style: decimal outside !important;
 }
 
 .prose-media li {
-  display: list-item;
+  display: list-item !important;
   margin: 0.35em 0;
+}
+
+.prose-media .mce-toc ul,
+.prose-media .mce-toc li {
+  list-style: none !important;
+  padding-inline-start: 0;
 }
 
 .prose-media li > ul,

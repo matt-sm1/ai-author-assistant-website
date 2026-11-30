@@ -94,6 +94,26 @@ function secureExternalLinks(tagName, attribs) {
   return { tagName, attribs };
 }
 
+/** TinyMCE / paste often inlines list-style:none, which hides bullets on the public site. */
+function stripListStyleNone(attribs) {
+  if (!attribs.style) return attribs;
+
+  let style = attribs.style
+    .replace(/\s*list-style(?:-type)?\s*:\s*none\s*;?/gi, "")
+    .replace(/;\s*;/g, ";")
+    .trim()
+    .replace(/^;|;$/g, "");
+
+  const next = { ...attribs };
+  if (style) next.style = style;
+  else delete next.style;
+  return next;
+}
+
+function normalizeListTag(tagName, attribs) {
+  return { tagName, attribs: stripListStyleNone(attribs) };
+}
+
 const SANITIZE_OPTIONS = {
   allowedTags: [
     "a",
@@ -177,6 +197,8 @@ const SANITIZE_OPTIONS = {
   transformTags: {
     a: secureExternalLinks,
     img: keepSupportedInlineImage,
+    ul: normalizeListTag,
+    ol: normalizeListTag,
   },
   exclusiveFilter: (frame) =>
     (frame.tag === "img" && !frame.attribs.src) ||

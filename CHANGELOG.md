@@ -8,6 +8,9 @@ Newest entries first. Agents must read this before implementing, and append afte
 ### TinyMCE default table borders
 - New tables: black 1px solid on every `td`/`th` (editor `content_style`, `NewCell` + insert hook, `table_default_*` options). Public `.prose-media` matches.
 
+### Blog list bullets fix
+- Strip TinyMCE `list-style: none` from saved `ul`/`ol`; stronger `.prose-media` + utility list styles override Tailwind preflight and inline styles.
+
 ### Blog article featured image + body typography
 - Inline featured image uses `object-contain` (no crop) with a sensible `max-h`; video matches.
 - `.prose-media` in `globals.css` restores lists, headings, links, blockquotes, and spacing for TinyMCE HTML on public posts (Tailwind preflight had removed bullets).

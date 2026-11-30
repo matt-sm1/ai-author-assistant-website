@@ -33,6 +33,17 @@ describe("sanitizePostHtml — Hostinger media only", () => {
   });
 });
 
+describe("sanitizePostHtml — list markup", () => {
+  it("strips list-style none from ul/ol so public bullets render", () => {
+    const html =
+      '<ul style="list-style-type: none;"><li>One</li></ul><ol style="list-style: none;"><li>Two</li></ol>';
+    const out = sanitizePostHtml(html);
+    expect(out).toContain("<ul");
+    expect(out).toContain("<li>One</li>");
+    expect(out).not.toMatch(/list-style/i);
+  });
+});
+
 describe("sanitizePostHtml — cache-bust version when env set", () => {
   beforeEach(() => {
     vi.resetModules();

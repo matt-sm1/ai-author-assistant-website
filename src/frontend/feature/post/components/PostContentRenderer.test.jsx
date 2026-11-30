@@ -20,4 +20,15 @@ describe("PostContentRenderer", () => {
     expect(screen.getByText("One")).toBeVisible();
     expect(container.querySelector(".prose-media")).toBeTruthy();
   });
+
+  it("shows bullets when TinyMCE saved list-style:none on ul", () => {
+    render(
+      <PostContentRenderer content='<ul style="list-style-type: none;"><li>Fixed item</li></ul>' />,
+    );
+
+    expect(screen.getByText("Fixed item")).toBeVisible();
+    const ul = document.querySelector(".prose-media ul");
+    expect(ul).toBeTruthy();
+    expect(ul.getAttribute("style") || "").not.toMatch(/list-style/i);
+  });
 });
