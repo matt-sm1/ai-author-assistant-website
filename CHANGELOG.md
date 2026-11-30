@@ -8,6 +8,9 @@ Newest entries first. Agents must read this before implementing, and append afte
 ### TinyMCE default table borders
 - New tables: black 1px solid on every `td`/`th` (editor `content_style`, `NewCell` + insert hook, `table_default_*` options). Public `.prose-media` matches.
 
+### Blog featured image radius
+- Inline featured image uses `rounded-lg` and a light border to match blog listing cards (`ArticleCard`).
+
 ### Blog list bullets fix
 - Strip TinyMCE `list-style: none` from saved `ul`/`ol`; stronger `.prose-media` + utility list styles override Tailwind preflight and inline styles.
 

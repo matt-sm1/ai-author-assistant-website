@@ -21,10 +21,10 @@ export default function PostFeaturedImage({
 
   if (isInline) {
     return (
-      <div className="flex w-full justify-center overflow-hidden rounded-xl bg-[var(--theme-surface-muted,#f8f8f8)]">
+      <div className="flex w-full justify-center overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--theme-surface-muted,#f8f8f8)]">
         {isVideo ? (
           <video
-            className="max-h-[32rem] w-full object-contain"
+            className="max-h-[32rem] w-full rounded-lg object-contain"
             src={src}
             controls
             playsInline
@@ -39,7 +39,7 @@ export default function PostFeaturedImage({
             height={756}
             priority
             sizes="(max-width: 1024px) 100vw, 1344px"
-            className="h-auto max-h-[32rem] w-full object-contain"
+            className="h-auto max-h-[32rem] w-full rounded-lg object-contain"
           />
         )}
       </div>
