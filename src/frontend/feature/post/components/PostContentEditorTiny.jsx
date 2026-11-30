@@ -10,13 +10,27 @@ import {
 } from "@/frontend/lib/hostinger-media-url";
 import { ingestExternalImagesInEditor } from "@/frontend/feature/post/lib/ingest-editor-images";
 
+const TABLE_CELL_BORDER = "1px solid #000000";
+
 const CONTENT_STYLE = `
   body { font-family: Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.6; }
   img { max-width: 100%; height: auto; }
   img.img-left { float: left; margin: 0 1rem 1rem 0; }
   img.img-center { display: block; margin-left: auto; margin-right: auto; }
   img.img-right { float: right; margin: 0 0 1rem 1rem; }
+  table { border-collapse: collapse; width: 100%; }
+  table td, table th {
+    border: ${TABLE_CELL_BORDER};
+    padding: 0.4rem 0.6rem;
+  }
 `;
+
+function applyDefaultTableCellBorder(editor, cell) {
+  if (!cell) return;
+  const name = cell.nodeName;
+  if (name !== "TD" && name !== "TH") return;
+  editor.dom.setStyle(cell, "border", TABLE_CELL_BORDER);
+}
 
 /**
  * Self-hosted TinyMCE — loaded only after PostContentEditor activates.
@@ -83,6 +97,18 @@ export default function PostContentEditorTiny({
           { title: "Right", value: "img-right" },
         ],
         content_style: CONTENT_STYLE,
+        table_style_by_css: true,
+        table_default_attributes: { border: "1" },
+        table_default_styles: {
+          "border-collapse": "collapse",
+          width: "100%",
+        },
+        table_border_styles: [
+          { title: "Solid", value: "solid" },
+        ],
+        table_border_widths: [
+          { title: "1px", value: "1px" },
+        ],
         menubar: "file edit view insert format tools table",
         plugins: [
           "advlist",
@@ -147,6 +173,23 @@ export default function PostContentEditorTiny({
 
           editor.on("SetContent", () => {
             scheduleIngest(editor);
+          });
+
+          editor.on("NewCell", (event) => {
+            applyDefaultTableCellBorder(editor, event.node);
+          });
+
+          editor.on("ExecCommand", (event) => {
+            if (event.command !== "mceInsertTable") return;
+            const table = editor.dom.getParent(
+              editor.selection.getNode(),
+              "table",
+            );
+            if (!table) return;
+            editor.dom.setStyle(table, "border-collapse", "collapse");
+            editor.dom
+              .select("td, th", table)
+              .forEach((cell) => applyDefaultTableCellBorder(editor, cell));
           });
 
           editor.ui.registry.addButton("insertmedia", {

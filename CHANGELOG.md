@@ -5,6 +5,13 @@ Newest entries first. Agents must read this before implementing, and append afte
 
 ## [Unreleased]
 
+### TinyMCE default table borders
+- New tables: black 1px solid on every `td`/`th` (editor `content_style`, `NewCell` + insert hook, `table_default_*` options). Public `.prose-media` matches.
+
+### Blog article featured image + body typography
+- Inline featured image uses `object-contain` (no crop) with a sensible `max-h`; video matches.
+- `.prose-media` in `globals.css` restores lists, headings, links, blockquotes, and spacing for TinyMCE HTML on public posts (Tailwind preflight had removed bullets).
+
 ### Public blog article layout + editable URL slug
 - **`BlogArticle` / `PostArticle`**: full container width; order is title → author/date → divider → moderate inline featured image (`PostFeaturedImage` `variant="inline"`) → body. Reverses 2026-10-29 rule that hid featured media on article pages (product choice: always show when set).
 - **Post editor**: URL slug is editable in the sidebar; save/autosave send `slug`; title no longer overwrites slug after manual edit. Server `resolvePostSlug` honors explicit unique slugs so reclaimed slugs work after delete (no silent `-2` when slug is set and free).

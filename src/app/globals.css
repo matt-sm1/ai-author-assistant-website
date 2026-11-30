@@ -378,6 +378,124 @@ body {
   }
 }
 
+/* ── Post content: TinyMCE-compatible typography (public + preview) ─────── */
+.prose-media {
+  color: var(--theme-copy);
+  font-size: 1rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.prose-media > *:first-child {
+  margin-top: 0;
+}
+
+.prose-media > *:last-child {
+  margin-bottom: 0;
+}
+
+.prose-media p {
+  margin: 0 0 1em;
+}
+
+.prose-media h1,
+.prose-media h2,
+.prose-media h3,
+.prose-media h4,
+.prose-media h5,
+.prose-media h6 {
+  color: var(--theme-heading);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 1.5em 0 0.5em;
+}
+
+.prose-media h2 {
+  font-size: 1.5rem;
+}
+
+.prose-media h3 {
+  font-size: 1.25rem;
+}
+
+.prose-media h4 {
+  font-size: 1.125rem;
+}
+
+.prose-media ul,
+.prose-media ol {
+  margin: 0 0 1em;
+  padding-left: 1.625rem;
+}
+
+.prose-media ul {
+  list-style-type: disc;
+}
+
+.prose-media ol {
+  list-style-type: decimal;
+}
+
+.prose-media li {
+  display: list-item;
+  margin: 0.35em 0;
+}
+
+.prose-media li > ul,
+.prose-media li > ol {
+  margin: 0.35em 0;
+}
+
+.prose-media ul ul {
+  list-style-type: circle;
+}
+
+.prose-media ul ul ul {
+  list-style-type: square;
+}
+
+.prose-media blockquote {
+  border-left: 4px solid var(--theme-border);
+  color: var(--theme-text-muted);
+  margin: 0 0 1em;
+  padding: 0.25em 0 0.25em 1em;
+}
+
+.prose-media a {
+  color: var(--theme-blue-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose-media a:hover {
+  color: var(--theme-accent);
+}
+
+.prose-media hr {
+  border: 0;
+  border-top: 1px solid var(--theme-border);
+  margin: 1.5em 0;
+}
+
+.prose-media pre {
+  background: var(--theme-surface-muted);
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  margin: 0 0 1em;
+  overflow-x: auto;
+  padding: 0.75rem 1rem;
+}
+
+.prose-media code {
+  font-size: 0.9em;
+}
+
+.prose-media strong,
+.prose-media b {
+  font-weight: 700;
+}
+
 /* ── Post content: TinyMCE-compatible table rendering ──────────────────── */
 /* Mirrors TinyMCE's content-skin CSS so bordered tables look the same     */
 /* on the public blog as they do inside the editor.                        */
@@ -386,14 +504,10 @@ body {
   width: 100%;
 }
 
-.prose-media table:not([cellpadding]) td,
-.prose-media table:not([cellpadding]) th {
+.prose-media table td,
+.prose-media table th {
+  border: 1px solid #000;
   padding: 0.4rem 0.6rem;
 }
 
-/* Apply cell borders when <table border="N"> (N ≠ 0) is present.         */
-/* Inline border-width/style/color on individual cells take precedence.    */
-.prose-media table[border]:not([border="0"]) td,
-.prose-media table[border]:not([border="0"]) th {
-  border: 1px solid #ccc;
-}
+/* Inline cell borders from TinyMCE take precedence over the default. */

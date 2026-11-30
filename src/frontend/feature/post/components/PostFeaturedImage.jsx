@@ -19,13 +19,37 @@ export default function PostFeaturedImage({
   const imageAlt = alt?.trim() || (title ? `Featured image for ${title}` : "");
   const isInline = variant === "inline";
 
+  if (isInline) {
+    return (
+      <div className="flex w-full justify-center overflow-hidden rounded-xl bg-[var(--theme-surface-muted,#f8f8f8)]">
+        {isVideo ? (
+          <video
+            className="max-h-[32rem] w-full object-contain"
+            src={src}
+            controls
+            playsInline
+            preload="metadata"
+            aria-label={`Featured video for ${title || "post"}`}
+          />
+        ) : (
+          <MediaImage
+            src={src}
+            alt={imageAlt}
+            width={1344}
+            height={756}
+            priority
+            sizes="(max-width: 1024px) 100vw, 1344px"
+            className="h-auto max-h-[32rem] w-full object-contain"
+          />
+        )}
+      </div>
+    );
+  }
+
   return (
     <div
       className={cn(
-        "relative w-full overflow-hidden bg-muted",
-        isInline
-          ? "mx-auto aspect-[16/9] max-h-[28rem] rounded-xl"
-          : "aspect-[16/8]",
+        "relative aspect-[16/8] w-full overflow-hidden bg-muted",
       )}
     >
       {isVideo ? (
@@ -44,12 +68,8 @@ export default function PostFeaturedImage({
           src={src}
           alt={imageAlt}
           fill
-          priority={!isInline}
-          sizes={
-            isInline
-              ? "(max-width: 1024px) 100vw, 1344px"
-              : "(max-width: 1024px) 100vw, 1024px"
-          }
+          priority
+          sizes="(max-width: 1024px) 100vw, 1024px"
           className="object-cover"
         />
       )}
