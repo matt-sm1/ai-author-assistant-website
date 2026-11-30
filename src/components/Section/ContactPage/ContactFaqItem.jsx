@@ -1,6 +1,6 @@
 "use client";
 
-import { FiPlus, FiMinus } from "react-icons/fi";
+import { FiChevronDown } from "react-icons/fi";
 
 export default function ContactFaqItem({
   id,
@@ -9,8 +9,6 @@ export default function ContactFaqItem({
   open,
   onToggle,
 }) {
-  const Icon = open ? FiMinus : FiPlus;
-
   return (
     <div className="w-full border-b border-[#d9d9d9] last:border-b-0">
       <button
@@ -24,8 +22,9 @@ export default function ContactFaqItem({
         <span className="min-w-0 flex-1 font-display text-[16px] font-semibold leading-[23px] text-black sm:text-[18px] sm:leading-[25px] md:text-[20px] md:leading-[27px]">
           {title}
         </span>
-        <Icon
-          className="h-[18px] w-[18px] shrink-0 text-black sm:h-5 sm:w-5"
+        <FiChevronDown
+          className={`h-[18px] w-[18px] shrink-0 text-black transition-transform duration-300 sm:h-5 sm:w-5 ${open ? "rotate-180" : ""
+            }`}
           strokeWidth={1.5}
           aria-hidden="true"
         />
@@ -35,9 +34,8 @@ export default function ContactFaqItem({
         id={`contact-panel-${id}`}
         role="region"
         aria-labelledby={`contact-button-${id}`}
-        className={`grid transition-[grid-template-rows] duration-300 ease-out ${
-          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-        }`}
+        className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+          }`}
       >
         <div className="overflow-hidden">
           <p className="pb-5 text-[14px] leading-[22px] text-copy">

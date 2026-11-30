@@ -14,7 +14,7 @@ export default function FeaturesCards({
               data-reveal
               className="flex flex-col overflow-hidden rounded-[20px] bg-[var(--theme-surface)] shadow-[var(--shadow-card)]"
             >
-              <div className="relative aspect-[416/282] w-full overflow-hidden bg-[var(--theme-surface-muted)]">
+              <div className="relative aspect-[416/282] w-full overflow-hidden bg-[var(--theme-surface-card)]">
                 <Image
                   src={card.image}
                   alt={card.imageAlt}

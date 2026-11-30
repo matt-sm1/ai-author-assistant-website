@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { FiPlus, FiMinus } from "react-icons/fi";
+import { FiChevronDown } from "react-icons/fi";
 import SectionInfo from "@/components/SectionInfo/SectionInfo";
 import { integrationsFaqContent } from "@/content/integrations/faq";
 
 function PlusMinus({ open }) {
-  const Icon = open ? FiMinus : FiPlus;
   return (
-    <Icon
-      className="h-[18px] w-[18px] shrink-0 text-[var(--theme-heading)] sm:h-5 sm:w-5"
+    <FiChevronDown
+      className={`h-[18px] w-[18px] shrink-0 text-[var(--theme-heading)] transition-transform duration-300 sm:h-5 sm:w-5 ${open ? "rotate-180" : ""
+        }`}
       strokeWidth={1.5}
       aria-hidden="true"
     />
@@ -37,9 +37,8 @@ function FaqItem({ id, question, answer, open, onToggle }) {
         id={`integrations-faq-panel-${id}`}
         role="region"
         aria-labelledby={`integrations-faq-button-${id}`}
-        className={`grid transition-[grid-template-rows] duration-300 ease-out ${
-          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-        }`}
+        className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+          }`}
       >
         <div className="overflow-hidden">
           <p className="px-4 pb-5 text-[13px] leading-[21px] text-copy sm:px-5 sm:text-sm sm:leading-relaxed md:px-6">
