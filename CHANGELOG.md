@@ -5,6 +5,11 @@ Newest entries first. Agents must read this before implementing, and append afte
 
 ## [Unreleased]
 
+### Blogs listing hero + article featured image
+- `/blogs` index: `BlogHero` with shared marketing `hero-bg` (replaces `BlogSectionInfo`); header transparent overlay on listing only (`/blogs/[slug]` unchanged).
+- `BlogHero` bottom: fade mask on bg image + gradient + home `hero_bottom` wave (no hard cutoff into article grid).
+- Inline post featured image: wrapper has no background; `rounded-xl` on media only.
+
 ### Blog list bullets + featured image (visual fix)
 - Root cause: Google Docs paste used `<li><p style="margin-top:…">` so markers sat above the text; article cards `overflow-hidden` could clip outside markers. Sanitize unwraps single `<p>` inside `li`; `.prose-media li > p` margins removed; dropped `overflow-hidden` on public/preview article shells.
 - Inline featured image: `rounded-lg` only on `<img>`/`<video>`; wrapper no longer has border or radius.
