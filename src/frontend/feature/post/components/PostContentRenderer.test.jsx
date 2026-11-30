@@ -21,6 +21,18 @@ describe("PostContentRenderer", () => {
     expect(container.querySelector(".prose-media")).toBeTruthy();
   });
 
+  it("unwraps Docs-style li > p so list text is not in a nested paragraph", () => {
+    const { container } = render(
+      <PostContentRenderer
+        content='<ul><li><p style="margin-top:12pt">Indented item</p></li></ul>'
+      />,
+    );
+
+    const li = container.querySelector("li");
+    expect(li?.querySelector("p")).toBeNull();
+    expect(screen.getByText("Indented item")).toBeVisible();
+  });
+
   it("shows bullets when TinyMCE saved list-style:none on ul", () => {
     render(
       <PostContentRenderer content='<ul style="list-style-type: none;"><li>Fixed item</li></ul>' />,

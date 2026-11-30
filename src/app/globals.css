@@ -443,6 +443,18 @@ body {
   margin: 0.35em 0;
 }
 
+/* Docs paste: <li><p style="margin-top:12pt">…</p></li> floats markers away from text */
+.prose-media li > p {
+  display: inline !important;
+  margin: 0 !important;
+  padding: 0;
+}
+
+.prose-media li > p + p {
+  display: block !important;
+  margin-top: 0.5em !important;
+}
+
 .prose-media .mce-toc ul,
 .prose-media .mce-toc li {
   list-style: none !important;

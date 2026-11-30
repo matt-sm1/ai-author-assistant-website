@@ -21,7 +21,7 @@ export default function PostArticle({ post }) {
         <span className="text-sm text-muted-foreground">Post preview</span>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border bg-card shadow-sm">
+      <div className="rounded-2xl border bg-card shadow-sm">
         <div className="space-y-6 px-5 py-8 sm:px-10 sm:py-12">
           <header className="space-y-4">
             {post.category_name && (

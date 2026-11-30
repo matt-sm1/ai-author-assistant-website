@@ -11,7 +11,7 @@ export default function BlogArticle({ post }) {
     <section className="section">
       <div className="container">
         <article data-no-reveal className="w-full">
-          <div className="overflow-hidden rounded-xl bg-white p-1.5 shadow-[var(--shadow-card-sm)]">
+          <div className="rounded-xl bg-white p-1.5 shadow-[var(--shadow-card-sm)]">
             <div className="space-y-6 px-5 py-8 sm:px-10 sm:py-12">
               <header className="space-y-4">
                 {post.category_name && (

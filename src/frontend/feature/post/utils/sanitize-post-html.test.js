@@ -42,6 +42,14 @@ describe("sanitizePostHtml — list markup", () => {
     expect(out).toContain("<li>One</li>");
     expect(out).not.toMatch(/list-style/i);
   });
+
+  it("unwraps a single paragraph inside li (Docs paste)", () => {
+    const html =
+      '<ul><li><p style="margin-top:12pt">Pre-programmed answers</p></li></ul>';
+    const out = sanitizePostHtml(html);
+    expect(out).toContain("<li>Pre-programmed answers</li>");
+    expect(out).not.toMatch(/<li>\s*<p/i);
+  });
 });
 
 describe("sanitizePostHtml — cache-bust version when env set", () => {

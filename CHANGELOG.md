@@ -5,6 +5,10 @@ Newest entries first. Agents must read this before implementing, and append afte
 
 ## [Unreleased]
 
+### Blog list bullets + featured image (visual fix)
+- Root cause: Google Docs paste used `<li><p style="margin-top:…">` so markers sat above the text; article cards `overflow-hidden` could clip outside markers. Sanitize unwraps single `<p>` inside `li`; `.prose-media li > p` margins removed; dropped `overflow-hidden` on public/preview article shells.
+- Inline featured image: `rounded-lg` only on `<img>`/`<video>`; wrapper no longer has border or radius.
+
 ### TinyMCE default table borders
 - New tables: black 1px solid on every `td`/`th` (editor `content_style`, `NewCell` + insert hook, `table_default_*` options). Public `.prose-media` matches.
 

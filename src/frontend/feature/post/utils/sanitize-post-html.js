@@ -114,6 +114,17 @@ function normalizeListTag(tagName, attribs) {
   return { tagName, attribs: stripListStyleNone(attribs) };
 }
 
+/**
+ * Google Docs / Word paste often saves <li><p …>text</p></li>. Paragraph margins
+ * break list marker alignment on the public site.
+ */
+function unwrapSingleParagraphInListItems(html) {
+  return html.replace(
+    /<li([^>]*)>\s*<p([^>]*)>([\s\S]*?)<\/p>\s*<\/li>/gi,
+    (_, liAttrs, _pAttrs, inner) => `<li${liAttrs}>${inner}</li>`,
+  );
+}
+
 const SANITIZE_OPTIONS = {
   allowedTags: [
     "a",
@@ -208,5 +219,6 @@ const SANITIZE_OPTIONS = {
 export function sanitizePostHtml(html) {
   if (typeof html !== "string" || !html) return "";
 
-  return sanitizeHtml(html, SANITIZE_OPTIONS);
+  const sanitized = sanitizeHtml(html, SANITIZE_OPTIONS);
+  return unwrapSingleParagraphInListItems(sanitized);
 }
