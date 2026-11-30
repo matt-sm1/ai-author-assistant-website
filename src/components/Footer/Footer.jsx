@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { TbBrandPinterest } from "react-icons/tb";
 import { brandLogo } from "@/content/media";
 
 const pages = [
@@ -19,8 +20,17 @@ const utilityPages = [
 
 const socialLinks = [
   {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/author-ai-assistant/",
+    icon: (
+      <svg className="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8.3 18.3H5.7V10h2.6v8.3zM7 8.9c-.9 0-1.5-.6-1.5-1.5S6.1 6 7 6s1.5.6 1.5 1.5S7.9 8.9 7 8.9zm11.3 9.4h-2.6v-4.3c0-1-.4-1.8-1.4-1.8-.8 0-1.2.5-1.4 1-.1.2-.1.5-.1.7v4.4h-2.6V10h2.5v1.1c.4-.6 1.1-1.3 2.4-1.3 1.8 0 3.2 1.2 3.2 3.7v4.8z" />
+      </svg>
+    ),
+  },
+  {
     label: "Facebook",
-    href: "https://facebook.com",
+    href: "https://www.facebook.com/AuthorAIAssistantOfficial",
     icon: (
       <svg className="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5H16.7V5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1V11H7.7v3h2.6v8h3.2z" />
@@ -28,33 +38,9 @@ const socialLinks = [
     ),
   },
   {
-    label: "Instagram",
-    href: "https://instagram.com",
-    icon: (
-      <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect width="18" height="18" x="3" y="3" rx="5" />
-        <circle cx="12" cy="12" r="4" />
-        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-      </svg>
-    ),
-  },
-  {
-    label: "Twitter",
-    href: "https://twitter.com",
-    icon: (
-      <svg className="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M22 5.9c-.7.3-1.5.5-2.4.6.9-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1-.8-.8-1.9-1.3-3.1-1.3-2.3 0-4.2 1.9-4.2 4.2 0 .3 0 .6.1 1-3.5-.2-6.6-1.9-8.6-4.4-.4.6-.6 1.3-.6 2.1 0 1.5.7 2.8 1.9 3.5-.7 0-1.3-.2-1.9-.5v.1c0 2 1.4 3.7 3.4 4.1-.3.1-.7.1-1.1.1-.3 0-.5 0-.8-.1.5 1.7 2.1 2.9 3.9 2.9-1.4 1.1-3.2 1.8-5.2 1.8-.3 0-.7 0-1-.1 1.9 1.2 4.1 1.9 6.5 1.9 7.8 0 12-6.4 12-12v-.5c.8-.6 1.5-1.4 2-2.3z" />
-      </svg>
-    ),
-  },
-  {
-    label: "LinkedIn",
-    href: "https://linkedin.com",
-    icon: (
-      <svg className="h-4 w-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8.3 18.3H5.7V10h2.6v8.3zM7 8.9c-.9 0-1.5-.6-1.5-1.5S6.1 6 7 6s1.5.6 1.5 1.5S7.9 8.9 7 8.9zm11.3 9.4h-2.6v-4.3c0-1-.4-1.8-1.4-1.8-.8 0-1.2.5-1.4 1-.1.2-.1.5-.1.7v4.4h-2.6V10h2.5v1.1c.4-.6 1.1-1.3 2.4-1.3 1.8 0 3.2 1.2 3.2 3.7v4.8z" />
-      </svg>
-    ),
+    label: "Pinterest",
+    href: "https://www.pinterest.com/PageToPinMedia/author-ai-assistant/",
+    icon: <TbBrandPinterest className="h-[18px] w-[18px] shrink-0" strokeWidth={2} aria-hidden />,
   },
 ];
 

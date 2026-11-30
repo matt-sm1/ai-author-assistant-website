@@ -5,6 +5,10 @@ Newest entries first. Agents must read this before implementing, and append afte
 
 ## [Unreleased]
 
+### Footer social links
+- “Follow us”: LinkedIn, Facebook, and Pinterest only (official URLs); removed Instagram and Twitter placeholders.
+- Pinterest footer icon: `TbBrandPinterest` outline (crisp at 16px vs dense inline SVG).
+
 ### Blogs listing spacing
 - Article grid: tight `container` top padding (match `FeaturesArticles`); remove extra grid top margin after hero.
 - `BlogHero`: less bottom padding under copy (min-height still drives bg band).
