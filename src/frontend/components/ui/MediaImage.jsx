@@ -33,6 +33,7 @@ const MediaImage = forwardRef(function MediaImage(
     className,
     priority = false,
     viewportLazy = false,
+    barePlaceholder = false,
     onLoad,
     onError,
   },
@@ -75,11 +76,13 @@ const MediaImage = forwardRef(function MediaImage(
     return () => io.disconnect();
   }, [viewportLazy, priority, inView]);
 
+  const placeholderSurface = barePlaceholder ? "bg-transparent" : "bg-muted";
+
   if (!currentSrc || !isHttpUrl(currentSrc) || failed) {
     return (
       <div
         ref={rootRef}
-        className={cn("bg-muted", fill && "absolute inset-0", className)}
+        className={cn(placeholderSurface, fill && "absolute inset-0", className)}
         aria-hidden={!alt}
       />
     );
@@ -90,7 +93,8 @@ const MediaImage = forwardRef(function MediaImage(
       <div
         ref={rootRef}
         className={cn(
-          "animate-pulse bg-muted",
+          placeholderSurface,
+          !barePlaceholder && "animate-pulse",
           fill && "absolute inset-0 h-full w-full",
           className,
         )}

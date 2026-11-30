@@ -104,8 +104,9 @@ export default function Header() {
     return false;
   };
 
-  // Marketing heroes sit under the nav via -mb-24; blog pages need normal document flow.
-  const overlayHero = !pathname?.startsWith("/blogs");
+  // Marketing heroes sit under the nav via -mb-24; article pages use solid nav.
+  const overlayHero =
+    pathname === "/blogs" || !pathname?.startsWith("/blogs");
 
   return (
     <header

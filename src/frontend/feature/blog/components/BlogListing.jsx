@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ArticleCard from "@/frontend/feature/blog/components/ArticleCard";
-import BlogSectionInfo from "@/frontend/feature/blog/components/BlogSectionInfo";
+import BlogHero from "@/frontend/feature/blog/components/BlogHero";
 import { fmtArticleDate } from "@/frontend/lib/format";
 
 export default function BlogListing({
@@ -11,21 +11,16 @@ export default function BlogListing({
   const totalPages = Number(pagination.totalPages) || 1;
 
   return (
-    <section id="articles" className="section">
-      <div className="container">
-        <BlogSectionInfo
-          badge="Articles"
-          heading="Latest Insights for Modern Authors"
-          headingClassName="max-w-[900px]"
-          description="Explore practical ideas on AI, reader engagement, book marketing, and smarter ways to turn more visitors into loyal readers."
-        />
-
+    <>
+      <BlogHero />
+      <section id="articles" className="section">
+        <div className="container !pb-12 !pt-4 sm:!pb-14 sm:!pt-6">
         {posts.length === 0 ? (
-          <p className="mt-10 text-center font-sans text-[16px] text-copy sm:mt-12">
+          <p className="text-center font-sans text-[16px] text-copy">
             No published articles yet. Check back soon.
           </p>
         ) : (
-          <div className="mt-10 grid grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((post) => (
               <ArticleCard
                 key={post.id || post.slug}
@@ -71,7 +66,8 @@ export default function BlogListing({
             )}
           </nav>
         ) : null}
-      </div>
-    </section>
+        </div>
+      </section>
+    </>
   );
 }

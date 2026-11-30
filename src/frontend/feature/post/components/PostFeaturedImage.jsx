@@ -20,29 +20,35 @@ export default function PostFeaturedImage({
   const isInline = variant === "inline";
 
   if (isInline) {
-    return (
-      <div className="flex w-full justify-center bg-[var(--theme-surface-muted,#f8f8f8)]">
-        {isVideo ? (
+    const frameClass = "m-0 w-full overflow-hidden rounded-2xl";
+    const mediaClass = "block h-auto w-full rounded-2xl";
+
+    if (isVideo) {
+      return (
+        <figure className={frameClass}>
           <video
-            className="max-h-[32rem] w-full rounded-lg object-contain"
+            className={mediaClass}
             src={src}
             controls
             playsInline
             preload="metadata"
             aria-label={`Featured video for ${title || "post"}`}
           />
-        ) : (
-          <MediaImage
-            src={src}
-            alt={imageAlt}
-            width={1344}
-            height={756}
-            priority
-            sizes="(max-width: 1024px) 100vw, 1344px"
-            className="h-auto max-h-[32rem] w-full rounded-lg object-contain"
-          />
-        )}
-      </div>
+        </figure>
+      );
+    }
+
+    return (
+      <figure className={frameClass}>
+        <MediaImage
+          src={src}
+          alt={imageAlt}
+          priority
+          barePlaceholder
+          sizes="(max-width: 1024px) 100vw, min(1344px, 100vw)"
+          className={mediaClass}
+        />
+      </figure>
     );
   }
 

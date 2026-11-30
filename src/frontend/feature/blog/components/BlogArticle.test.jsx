@@ -80,5 +80,16 @@ describe("BlogArticle", () => {
     expect(container.querySelector("article")?.className).not.toMatch(
       /max-w-3xl/,
     );
+
+    const clip = image.closest("figure");
+    expect(clip).toBeTruthy();
+    expect(clip?.className).toMatch(/overflow-hidden/);
+    expect(clip?.className).toMatch(/rounded-2xl/);
+    expect(clip?.className).not.toMatch(/theme-surface-muted/);
+    expect(image.className).not.toMatch(/object-cover/);
+    expect(image.className).toMatch(/rounded-2xl/);
+    expect(
+      image.closest(".space-y-6")?.className ?? "",
+    ).toMatch(/space-y-6/);
   });
 });

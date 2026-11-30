@@ -5,10 +5,14 @@ Newest entries first. Agents must read this before implementing, and append afte
 
 ## [Unreleased]
 
+### Blogs listing spacing
+- Article grid: tight `container` top padding (match `FeaturesArticles`); remove extra grid top margin after hero.
+- `BlogHero`: less bottom padding under copy (min-height still drives bg band).
+
 ### Blogs listing hero + article featured image
 - `/blogs` index: `BlogHero` with shared marketing `hero-bg` (replaces `BlogSectionInfo`); header transparent overlay on listing only (`/blogs/[slug]` unchanged).
 - `BlogHero` bottom: fade mask on bg image + gradient + home `hero_bottom` wave (no hard cutoff into article grid); taller hero `min-height`, pixel-based fade (last ~140px only), extra padding below copy.
-- Inline post featured image: wrapper has no background; `rounded-xl` on media only.
+- Inline featured image: full width `h-auto` (uncropped), `overflow-hidden rounded-2xl` figure; no `object-cover` / fixed aspect frame.
 
 ### Blog list bullets + featured image (visual fix)
 - Root cause: Google Docs paste used `<li><p style="margin-top:…">` so markers sat above the text; article cards `overflow-hidden` could clip outside markers. Sanitize unwraps single `<p>` inside `li`; `.prose-media li > p` margins removed; dropped `overflow-hidden` on public/preview article shells.
