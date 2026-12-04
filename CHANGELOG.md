@@ -5,6 +5,11 @@ Newest entries first. Agents must read this before implementing, and append afte
 
 ## [Unreleased]
 
+### Publish no longer leaves orphan draft
+- Root cause: on `/admin/post/new`, server draft autosave created a `posts` row then `router.replace`d, but Publish still `createPost`d because URL had no id — published + leftover draft.
+- Fix: `resolveEditorPostId(postId, serverDraftId)`; submit updates the autosave-bound id; in-flight draft sync aborts when submit/reset is busy.
+- Seams: `draft-lifecycle.js`, `useDraftServerAutosave.js`, `PostEditor.jsx`.
+
 ### Footer social links
 - “Follow us”: LinkedIn, Facebook, and Pinterest only (official URLs); removed Instagram and Twitter placeholders.
 - Pinterest footer icon: `TbBrandPinterest` outline (crisp at 16px vs dense inline SVG).

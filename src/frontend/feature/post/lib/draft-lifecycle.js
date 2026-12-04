@@ -86,6 +86,17 @@ export function hashDraftAutosavePayload(payload) {
 }
 
 /**
+ * Prefer URL post id, else the id created by server draft autosave on /new.
+ * Keeps Publish/Schedule/Save from double-INSERT after autosave create.
+ * @param {string | null | undefined} postId
+ * @param {string | null | undefined} serverDraftId
+ * @returns {string | null}
+ */
+export function resolveEditorPostId(postId, serverDraftId) {
+  return postId || serverDraftId || null;
+}
+
+/**
  * Whether Reset All is allowed for the current editor status.
  * @param {string} status
  * @param {boolean} isEditMode

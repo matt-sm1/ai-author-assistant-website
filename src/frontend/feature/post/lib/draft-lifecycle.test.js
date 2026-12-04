@@ -9,6 +9,7 @@ import {
   createEmptyPostForm,
   markFreshNewPost,
   consumeFreshNewPost,
+  resolveEditorPostId,
 } from "./draft-lifecycle";
 
 describe("draft-lifecycle", () => {
@@ -41,6 +42,22 @@ describe("draft-lifecycle", () => {
       expect(hashDraftAutosavePayload(payload)).toBe(
         hashDraftAutosavePayload(payload),
       );
+    });
+  });
+
+  describe("resolveEditorPostId", () => {
+    it("prefers URL post id over autosave draft id", () => {
+      expect(resolveEditorPostId("url-id", "autosave-id")).toBe("url-id");
+    });
+
+    it("uses autosave draft id when still on /new", () => {
+      expect(resolveEditorPostId(null, "autosave-id")).toBe("autosave-id");
+      expect(resolveEditorPostId(undefined, "autosave-id")).toBe("autosave-id");
+    });
+
+    it("returns null when neither id exists (true first create)", () => {
+      expect(resolveEditorPostId(null, null)).toBeNull();
+      expect(resolveEditorPostId(undefined, undefined)).toBeNull();
     });
   });
 

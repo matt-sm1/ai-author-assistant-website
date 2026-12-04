@@ -42,10 +42,13 @@ export default function useDraftServerAutosave({
     status: "idle", // idle | saving | saved | error
     savedAt: null,
   });
+  const [serverDraftId, setServerDraftId] = useState(postId ?? null);
 
   const lastHashRef = useRef("");
   const boundIdRef = useRef(postId ?? null);
   const inFlightRef = useRef(false);
+  const pendingMutationRef = useRef(null);
+  const generationRef = useRef(0);
   const timerRef = useRef(null);
   const formDataRef = useRef(formData);
   const busyRef = useRef(busy);
@@ -56,8 +59,28 @@ export default function useDraftServerAutosave({
   enabledRef.current = enabled;
 
   useEffect(() => {
-    boundIdRef.current = postId ?? boundIdRef.current;
+    if (!postId) return;
+    boundIdRef.current = postId;
+    setServerDraftId(postId);
   }, [postId]);
+
+  // Abort in-flight draft writes when submit/reset becomes busy so a late
+  // status=draft response cannot overwrite publish/schedule.
+  useEffect(() => {
+    if (!busy) return;
+    generationRef.current += 1;
+    clearTimeout(timerRef.current);
+    pendingMutationRef.current?.abort?.();
+    pendingMutationRef.current = null;
+    if (inFlightRef.current) {
+      inFlightRef.current = false;
+      setSyncState((previous) =>
+        previous.status === "saving"
+          ? { ...previous, status: "idle" }
+          : previous,
+      );
+    }
+  }, [busy]);
 
   useEffect(() => {
     if (!enabled) return undefined;
@@ -80,20 +103,33 @@ export default function useDraftServerAutosave({
       const hash = hashDraftAutosavePayload(payload);
       if (hash === lastHashRef.current) return;
 
+      const generation = generationRef.current;
       inFlightRef.current = true;
       setSyncState((previous) => ({ ...previous, status: "saving" }));
 
       try {
         let id = boundIdRef.current;
+        let mutation;
 
         if (id) {
-          await updatePost({ id, data: payload }).unwrap();
+          mutation = updatePost({ id, data: payload });
         } else {
-          const response = await createPost(payload).unwrap();
+          mutation = createPost(payload);
+        }
+
+        pendingMutationRef.current = mutation;
+        const response = await mutation.unwrap();
+
+        if (generation !== generationRef.current || busyRef.current) {
+          return;
+        }
+
+        if (!id) {
           id = response?.data?.id ?? response?.id;
           if (!id) throw new Error("Draft create returned no id.");
 
           boundIdRef.current = id;
+          setServerDraftId(id);
           writeEditorDraft(editorDraftKey(id), formDataRef.current);
           clearEditorDraft(editorDraftKey(null));
           router.replace(`/admin/post/${id}/edit`);
@@ -101,13 +137,23 @@ export default function useDraftServerAutosave({
 
         lastHashRef.current = hash;
         setSyncState({ status: "saved", savedAt: Date.now() });
-      } catch {
+      } catch (error) {
+        if (generation !== generationRef.current || busyRef.current) {
+          return;
+        }
+        // RTK abort rejects; treat as cancelled, not a sync error.
+        if (error?.name === "AbortError" || error?.message === "Aborted") {
+          return;
+        }
         setSyncState((previous) => ({
           ...previous,
           status: "error",
         }));
       } finally {
-        inFlightRef.current = false;
+        if (generation === generationRef.current) {
+          inFlightRef.current = false;
+          pendingMutationRef.current = null;
+        }
       }
     }, SERVER_AUTOSAVE_MS);
 
@@ -117,6 +163,7 @@ export default function useDraftServerAutosave({
   return {
     syncStatus: syncState.status,
     syncedAt: syncState.savedAt,
+    serverDraftId,
     isServerSyncing: syncState.status === "saving" || inFlightRef.current,
   };
 }

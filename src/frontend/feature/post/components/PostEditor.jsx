@@ -47,6 +47,7 @@ import {
   consumeFreshNewPost,
   createEmptyPostForm,
   markFreshNewPost,
+  resolveEditorPostId,
 } from "@/frontend/feature/post/lib/draft-lifecycle";
 import { postSchema } from "@/frontend/feature/post/schema/post.schema";
 import usePostMutations from "@/frontend/feature/post/hooks/usePostMutations";
@@ -256,12 +257,16 @@ function PostEditorForm({
   const draftAutosaveEnabled =
     formData.status === "draft" && !isSubmitting && !resetOpen && !isResetting;
 
-  const { syncStatus, syncedAt, isServerSyncing } = useDraftServerAutosave({
-    formData,
-    postId,
-    enabled: draftAutosaveEnabled,
-    busy: isSubmitting || isResetting || resetOpen,
-  });
+  const { syncStatus, syncedAt, serverDraftId, isServerSyncing } =
+    useDraftServerAutosave({
+      formData,
+      postId,
+      enabled: draftAutosaveEnabled,
+      busy: isSubmitting || isResetting || resetOpen,
+    });
+
+  // Prefer URL id, else autosave-created draft id (Publish on /new must UPDATE).
+  const editorPostId = resolveEditorPostId(postId, serverDraftId);
 
   // Block explicit submit while server autosave create/update is in flight
   // so New Post cannot double-INSERT.
@@ -431,7 +436,6 @@ function PostEditorForm({
         publishedAt = karachiDateTimeToISO(formData.publishDate);
       } else if (requestedStatus === "published") {
         if (
-          isEditMode &&
           existingPost?.status === "published" &&
           existingPost?.published_at
         ) {
@@ -473,8 +477,8 @@ function PostEditorForm({
           : null,
       };
 
-      if (isEditMode) {
-        await updatePost(postId, dataToSubmit);
+      if (editorPostId) {
+        await updatePost(editorPostId, dataToSubmit);
       } else {
         await createPost(dataToSubmit);
       }
@@ -486,13 +490,15 @@ function PostEditorForm({
       };
 
       toast.success(
-        isEditMode
+        editorPostId
           ? "Post updated successfully."
           : (successMessages[requestedStatus] ?? "Post saved successfully."),
       );
 
+      // Clear URL key and any autosave-bound key (may differ while still on /new).
       clearEditorDraft(draftKey);
-      if (postId) clearEditorDraft(editorDraftKey(null));
+      clearEditorDraft(editorDraftKey(null));
+      if (editorPostId) clearEditorDraft(editorDraftKey(editorPostId));
       setMediaPickerOpen(false);
       succeeded = true;
       // No beforeunload; teardown + assign. Recovery clears Busy if still mounted.
